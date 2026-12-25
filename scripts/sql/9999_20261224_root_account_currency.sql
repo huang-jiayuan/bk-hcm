@@ -21,7 +21,7 @@
  SQLVER=9999,HCMVER=v9.9.9.9
 
  Notes:
- 1. root_account 新增可空列 currency，作为一级账号的权威币种属性（USD/CNY）。
+ 1. root_account 新增列 currency，作为一级账号的权威币种属性（USD/CNY），未维护时为空串。
  2. 不做按站点默认映射回填；存量币种由上线前一次性提供的逐账号数据初始化，
     覆盖率须达 100% 后方可上线。
 */
@@ -29,7 +29,7 @@
 START TRANSACTION;
 
 ALTER TABLE `root_account`
-    ADD COLUMN `currency` VARCHAR(16) DEFAULT NULL COMMENT '币种(USD/CNY)' AFTER `site`;
+    ADD COLUMN `currency` VARCHAR(16) NOT NULL DEFAULT '' COMMENT '币种(USD/CNY)' AFTER `site`;
 
 CREATE OR REPLACE VIEW `hcm_version`(`hcm_ver`, `sql_ver`) AS
 SELECT 'v9.9.9.9' AS `hcm_ver`,
